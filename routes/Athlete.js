@@ -1,6 +1,8 @@
 import express from "express";
 import Athletes from '../models/Athletes.mjs';
 import fs from 'fs';
+import db from '../models/index.cjs';
+import { QueryTypes } from "sequelize";
 
 const athleteRouter = express.Router();
 
@@ -15,6 +17,20 @@ athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
             categoryId: req.params.categoryId
         }
     });
+    res.json(list);
+})
+
+athleteRouter.get("/getByGame/:categoryId/:gameId", async (req, res) => {
+    const list = await db.sequelize.query(
+        `SELECT A.* FROM Athletes A LEFT JOIN game_athletes G ON G.AthleteId = A.Id AND G.GameId = :gameId WHERE G.AthleteId IS NULL AND A.CategoryId = :categoryId`,
+        {
+            replacements: {
+                gameId: req.params.gameId,
+                categoryId: req.params.categoryId
+            },
+            type: QueryTypes.SELECT
+        }
+    );
     res.json(list);
 })
 

@@ -8,6 +8,7 @@ import psrRouter from "./routes/PSR.js";
 import athleteRouter from "./routes/Athlete.js";
 import 'dotenv/config';
 import gameRouter from "./routes/Game.js";
+import gameAthleteRouter from "./routes/GameAthlete.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use("/pse", pseRouter);
 app.use("/psr", psrRouter);
 app.use("/session", sessionRouter);
 app.use("/games", gameRouter);
+app.use("/gameAthlete", gameAthleteRouter);
 app.use("/athlete", athleteRouter);
 
 db.sequelize.sync().then(() => {

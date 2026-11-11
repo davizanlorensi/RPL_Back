@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize";
 import db from './index.cjs';
 
-const GameAthletes = db.sequelize.define("GameAthletes", {
+const GameAthletes = db.sequelize.define("game_athletes", {
     AthleteId: {
         type: DataTypes.INTEGER,
         allowNull: false
@@ -16,6 +16,10 @@ const GameAthletes = db.sequelize.define("GameAthletes", {
     },
     Payed: {
         type: DataTypes.BOOLEAN,
+        allowNull: false
+    },
+    Payment: {
+        type: DataTypes.STRING,
         allowNull: false
     },
     Number: {
