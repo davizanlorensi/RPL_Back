@@ -18,6 +18,10 @@ const Athletes = db.sequelize.define("Athletes", {
     Photo: {
         type: DataTypes.STRING,
         allowNull: false
+    },
+    Active: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false
     }
 });
 

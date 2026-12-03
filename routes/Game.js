@@ -10,8 +10,8 @@ gameRouter.get("/", async (req, res) => {
 })
 
 gameRouter.get("/:id", async (req, res) => {
-    const session = await Games.findByPk(req.params.id);
-    res.json(session);
+    const game = await Games.findByPk(req.params.id);
+    res.json(game);
 })
 
 gameRouter.get("/getByCategory/:categoryId", async (req, res) => {

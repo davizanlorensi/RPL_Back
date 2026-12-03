@@ -3,6 +3,7 @@ import Athletes from '../models/Athletes.mjs';
 import fs from 'fs';
 import db from '../models/index.cjs';
 import { QueryTypes } from "sequelize";
+import { Op } from "sequelize";
 
 const athleteRouter = express.Router();
 
@@ -17,6 +18,12 @@ athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
             categoryId: req.params.categoryId
         }
     });
+
+    list.forEach(x => {
+        x.Photo = getPhoto(x.Id);
+        x.Active = x.Active == 1 ? true : false;
+    });
+
     res.json(list);
 })
 
@@ -42,6 +49,32 @@ athleteRouter.get("/getPhoto/:id", async (req, res) => {
     res.json(bitmap);
 })
 
+athleteRouter.get("/:id", async (req, res) => {
+    const athlete = await Athletes.findByPk(req.params.id);
+    res.json(athlete);
+})
+
+athleteRouter.post("/", async (req, res) => {
+    const athlete = req.body;
+
+    const count = await Athletes.count({
+        where: {
+            name: athlete.Name,
+            id: {
+                [Op.ne]: athlete.Id,
+            },
+        }
+    });
+
+    if (count > 0) {
+        res.status(550).json(athlete);
+        return;
+    }
+
+    await Athletes.upsert(athlete);
+    res.json(athlete);
+})
+
 export var getPhoto = (id) => {
     try {
         var bitmap = fs.readFileSync(`photos/${id}.webp`);
@@ -52,5 +85,19 @@ export var getPhoto = (id) => {
         return '';
     }
 }
+
+athleteRouter.delete("/:id", async (req, res) => {
+    await db.sequelize.query(
+        `UPDATE Athletes SET Active = 0 WHERE Id = :id`,
+        {
+            replacements: {
+                id: req.params.id
+            },
+            type: QueryTypes.UPDATE
+        }
+    );
+
+    res.send({});
+})
 
 export default athleteRouter;
