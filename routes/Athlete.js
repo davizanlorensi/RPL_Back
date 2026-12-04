@@ -13,23 +13,23 @@ athleteRouter.get("/", async (req, res) => {
 })
 
 athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
-    console.log(categoryId);
+    console.log(req.params.categoryId);
     try {
         const list = await Athletes.findAll({
             where: {
                 categoryId: req.params.categoryId
             }
         });
+
+        list.forEach(x => {
+            x.Photo = getPhoto(x.Id);
+            x.Active = x.Active == 1 ? true : false;
+        });
+
+        res.json(list);
     } catch (e) {
         console.log(e);
     }
-
-    list.forEach(x => {
-        x.Photo = getPhoto(x.Id);
-        x.Active = x.Active == 1 ? true : false;
-    });
-
-    res.json(list);
 })
 
 athleteRouter.get("/getByGame/:categoryId/:gameId", async (req, res) => {
