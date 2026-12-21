@@ -12,7 +12,13 @@ module.exports = {
     "database": process.env.DB_KEY,
     "host": process.env.DB_SERVER,
     "port": process.env.DB_PORT,
-    "dialect": "postgres"
+    "dialect": "postgres",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false // Necessário para certificados autoassinados (Heroku, Render, etc.)
+      }
+    }
   },
   "production": {
     "username": process.env.DB_USER,
@@ -20,6 +26,12 @@ module.exports = {
     "database": process.env.DB_KEY,
     "host": process.env.DB_SERVER,
     "port": process.env.DB_PORT,
-    "dialect": "postgres"
+    "dialect": "postgres",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false // Necessário para certificados autoassinados (Heroku, Render, etc.)
+      }
+    }
   }
 }
