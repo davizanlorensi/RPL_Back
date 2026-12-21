@@ -19,10 +19,11 @@ athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
         }
     });
 
-    list.forEach(x => {
-        x.Photo = getPhoto(x.Id);
+    await list.forEach(x => {
+        x.dataValues.Photo = getPhoto(x.Id);
     });
 
+    console.log(list);
     res.json(list);
 })
 
