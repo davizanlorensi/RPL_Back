@@ -94,7 +94,7 @@ export var getPhoto = (id) => {
 
 athleteRouter.delete("/:id", async (req, res) => {
     await db.sequelize.query(
-        `UPDATE "Athletes" SET "Active" = 0 WHERE "Id" = :id`,
+        `UPDATE "Athletes" SET "Active" = false WHERE "Id" = :id`,
         {
             replacements: {
                 id: req.params.id

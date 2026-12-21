@@ -1,7 +1,7 @@
 module.exports = {
   "development": {
     "username": "postgres",
-    "password": "balala10",
+    "password": "hope_dev",
     "database": "hope_dev",
     "host": "localhost",
     "dialect": "postgres"
