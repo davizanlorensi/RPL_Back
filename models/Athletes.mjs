@@ -4,6 +4,7 @@ import db from './index.cjs';
 const Athletes = db.sequelize.define("Athletes", {
     Id: {
         type: DataTypes.INTEGER,
+        autoIncrement: true,
         primaryKey: true,
         allowNull: false
     },

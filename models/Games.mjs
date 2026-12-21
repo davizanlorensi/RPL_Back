@@ -1,9 +1,10 @@
 import { DataTypes } from "sequelize";
 import db from './index.cjs';
 
-const Games = db.sequelize.define("games", {
+const Games = db.sequelize.define("Games", {
     Id: {
         type: DataTypes.INTEGER,
+        autoIncrement: true,
         primaryKey: true,
         allowNull: false
     },

@@ -4,6 +4,7 @@ import db from './index.cjs';
 const Sessions = db.sequelize.define("Sessions", {
     Id: {
         type: DataTypes.INTEGER,
+        autoIncrement: true,
         primaryKey: true,
         allowNull: false
     },

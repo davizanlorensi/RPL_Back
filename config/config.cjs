@@ -1,10 +1,10 @@
 module.exports = {
   "development": {
-    "username": "root",
-    "password": "hope2023",
+    "username": "postgres",
+    "password": "balala10",
     "database": "hope_dev",
     "host": "localhost",
-    "dialect": "mysql"
+    "dialect": "postgres"
   },
   "test": {
     "username": process.env.DB_USER,
@@ -12,7 +12,7 @@ module.exports = {
     "database": process.env.DB_KEY,
     "host": process.env.DB_SERVER,
     "port": process.env.DB_PORT,
-    "dialect": "mysql"
+    "dialect": "postgres"
   },
   "production": {
     "username": process.env.DB_USER,
@@ -20,6 +20,6 @@ module.exports = {
     "database": process.env.DB_KEY,
     "host": process.env.DB_SERVER,
     "port": process.env.DB_PORT,
-    "dialect": "mysql"
+    "dialect": "postgres"
   }
 }

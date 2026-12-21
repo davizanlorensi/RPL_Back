@@ -4,10 +4,12 @@ import db from './index.cjs';
 const GameAthletes = db.sequelize.define("game_athletes", {
     AthleteId: {
         type: DataTypes.INTEGER,
+        primaryKey: true,
         allowNull: false
     },
     GameId: {
         type: DataTypes.INTEGER,
+        primaryKey: true,
         allowNull: false
     },
     MinutesPlayed: {

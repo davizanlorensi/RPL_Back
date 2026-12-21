@@ -13,8 +13,8 @@ psrRouter.get("/", async (req, res) => {
 
 psrRouter.get("/getByDay/:categoryId/:day", async (req, res) => {
     const list = await db.sequelize.query(
-        `SELECT * FROM Psrs P 
-                JOIN Athletes A ON A.Id = P.AthleteId WHERE DATE(P.Date) = :date AND A.CategoryId = :categoryId`,
+        `SELECT * FROM "Psrs" P 
+                JOIN "Athletes" A ON A."Id" = P."AthleteId" WHERE DATE(P."Date") = :date AND A."CategoryId" = :categoryId`,
         {
             replacements: {
                 categoryId: req.params.categoryId,
@@ -29,9 +29,9 @@ psrRouter.get("/getByDay/:categoryId/:day", async (req, res) => {
 
 psrRouter.get("/getAlerts/:categoryId/:day", async (req, res) => {
     const list = await db.sequelize.query(
-        `SELECT *, A.Id AS AthleteId FROM Athletes A 
-            LEFT JOIN Psrs P ON A.Id = P.AthleteId AND (DATE(P.Date) = :date OR P.Date IS NULL) 
-            WHERE A.CategoryId = :categoryId AND A.Active = 1`,
+        `SELECT *, A."Id" AS "AthleteId" FROM "Athletes" A 
+            LEFT JOIN "Psrs" P ON A."Id" = P."AthleteId" AND (DATE(P."Date") = :date OR P."Date" IS NULL) 
+            WHERE A."CategoryId" = :categoryId AND A."Active" = true`,
         {
             replacements: {
                 categoryId: req.params.categoryId,
@@ -46,9 +46,9 @@ psrRouter.get("/getAlerts/:categoryId/:day", async (req, res) => {
 
 psrRouter.get("/getForms/:categoryId/:day", async (req, res) => {
     const list = await db.sequelize.query(
-        `SELECT *, A.Id AS AthleteId FROM Athletes A 
-            LEFT JOIN Psrs P ON A.Id = P.AthleteId AND (DATE(P.Date) = :date OR P.Date IS NULL) 
-            WHERE A.CategoryId = :categoryId AND A.Active = 1`,
+        `SELECT *, A."Id" AS "AthleteId" FROM "Athletes" A 
+            LEFT JOIN "Psrs" P ON A."Id" = P."AthleteId" AND (DATE(P."Date") = :date OR P."Date" IS NULL) 
+            WHERE A."CategoryId" = :categoryId AND A."Active" = true`,
         {
             replacements: {
                 categoryId: req.params.categoryId,
@@ -67,6 +67,7 @@ psrRouter.get("/getForms/:categoryId/:day", async (req, res) => {
 
 psrRouter.post("/", async (req, res) => {
     const post = req.body;
+    post.Id = null;
     await PSRs.create(post);
     res.json(post);
 })

@@ -2,6 +2,12 @@ import { DataTypes } from "sequelize";
 import db from './index.cjs';
 
 const PSRs = db.sequelize.define("Psrs", {
+    Id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+        allowNull: false
+    },
     AthleteId: {
         type: DataTypes.INTEGER,
         allowNull: false

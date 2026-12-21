@@ -17,13 +17,12 @@ athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
     try {
         const list = await Athletes.findAll({
             where: {
-                categoryId: req.params.categoryId
+                CategoryId: req.params.categoryId
             }
         });
 
         list.forEach(x => {
             x.Photo = getPhoto(x.Id);
-            x.Active = x.Active == 1 ? true : false;
         });
 
         res.json(list);
@@ -34,7 +33,7 @@ athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
 
 athleteRouter.get("/getByGame/:categoryId/:gameId", async (req, res) => {
     const list = await db.sequelize.query(
-        `SELECT A.* FROM Athletes A LEFT JOIN game_athletes G ON G.AthleteId = A.Id AND G.GameId = :gameId WHERE G.AthleteId IS NULL AND A.CategoryId = :categoryId`,
+        `SELECT A.* FROM "Athletes" A LEFT JOIN "game_athletes" G ON G."AthleteId" = A."Id" AND G."GameId" = :gameId WHERE G."AthleteId" IS NULL AND A."CategoryId" = :categoryId`,
         {
             replacements: {
                 gameId: req.params.gameId,
@@ -64,8 +63,8 @@ athleteRouter.post("/", async (req, res) => {
 
     const count = await Athletes.count({
         where: {
-            name: athlete.Name,
-            id: {
+            Name: athlete.Name,
+            Id: {
                 [Op.ne]: athlete.Id,
             },
         }
@@ -75,6 +74,8 @@ athleteRouter.post("/", async (req, res) => {
         res.status(550).json(athlete);
         return;
     }
+
+    athlete.Id = athlete.Id > 0 ? athlete.Id : null;
 
     await Athletes.upsert(athlete);
     res.json(athlete);
@@ -93,7 +94,7 @@ export var getPhoto = (id) => {
 
 athleteRouter.delete("/:id", async (req, res) => {
     await db.sequelize.query(
-        `UPDATE Athletes SET Active = 0 WHERE Id = :id`,
+        `UPDATE "Athletes" SET "Active" = 0 WHERE "Id" = :id`,
         {
             replacements: {
                 id: req.params.id

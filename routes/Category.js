@@ -14,8 +14,8 @@ categoryRouter.post("/", async (req, res) => {
 
     const count = await Categories.count({
         where: {
-            name: cat.Name,
-            id: {
+            Name: cat.Name,
+            Id: {
                 [Op.ne]: cat.Id,
             },
         }
@@ -25,6 +25,8 @@ categoryRouter.post("/", async (req, res) => {
         res.status(550).json(cat);
         return;
     }
+    
+    cat.Id = cat.Id > 0 ? cat.Id : null;
 
     await Categories.upsert(cat);
     res.json(cat);
