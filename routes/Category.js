@@ -9,6 +9,11 @@ categoryRouter.get("/", async (req, res) => {
     res.json(list);
 })
 
+categoryRouter.get("/:id", async (req, res) => {
+    const category = await Categories.findByPk(req.params.id);
+    res.json(category);
+})
+
 categoryRouter.post("/", async (req, res) => {
     const cat = req.body;
 
@@ -25,11 +30,20 @@ categoryRouter.post("/", async (req, res) => {
         res.status(550).json(cat);
         return;
     }
-    
+
     cat.Id = cat.Id > 0 ? cat.Id : null;
 
     await Categories.upsert(cat);
     res.json(cat);
+})
+
+categoryRouter.delete("/:id", async (req, res) => {
+    await Categories.destroy({
+        where: {
+            Id: req.params.id,
+        },
+    });
+    res.json({});
 })
 
 export default categoryRouter;

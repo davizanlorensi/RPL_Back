@@ -135,13 +135,8 @@ gameRouter.post("/", async (req, res) => {
 
     game.Id = game.Id > 0 ? game.Id : null;
 
-    try {
-
-        await Games.upsert(game);
-        res.json(game);
-    } catch (e) {
-        console.log(e);
-    }
+    await Games.upsert(game);
+    res.json(game);
 })
 
 gameRouter.delete("/:id", async (req, res) => {

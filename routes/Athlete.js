@@ -23,7 +23,6 @@ athleteRouter.get("/getByCategory/:categoryId", async (req, res) => {
         x.dataValues.Photo = getPhoto(x.Id);
     });
 
-    console.log(list);
     res.json(list);
 })
 
@@ -83,7 +82,6 @@ export var getPhoto = (id) => {
         let b64string = new Buffer.from(bitmap).toString('base64');
         return b64string;
     } catch (error) {
-        console.log(error);
         return '';
     }
 }

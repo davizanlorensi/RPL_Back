@@ -42,7 +42,6 @@ gameAthleteRouter.get("/:gameId/:athleteId", async (req, res) => {
 
 gameAthleteRouter.post("/", async (req, res) => {
     const gameAthlete = req.body;
-    console.log(gameAthlete);
 
     const count = await GameAthletes.count({
         where: {
